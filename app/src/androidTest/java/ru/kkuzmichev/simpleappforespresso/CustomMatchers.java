@@ -1,0 +1,27 @@
+package ru.kkuzmichev.simpleappforespresso;
+
+import android.view.View;
+
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.test.espresso.matcher.BoundedMatcher;
+
+import org.hamcrest.Description;
+import org.hamcrest.Matcher;
+
+public class CustomMatchers {
+
+    public static Matcher<View> withListSize(final int size) {
+        return new BoundedMatcher<View, RecyclerView>(RecyclerView.class) {
+            @Override
+            public void describeTo(Description description) {
+                description.appendText("RecyclerView with item count: " + size);
+            }
+
+            @Override
+            protected boolean matchesSafely(RecyclerView recyclerView) {
+                RecyclerView.Adapter adapter = recyclerView.getAdapter();
+                return adapter != null && adapter.getItemCount() == size;
+            }
+        };
+    }
+}
